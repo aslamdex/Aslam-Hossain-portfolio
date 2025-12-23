@@ -1,0 +1,102 @@
+:root {
+  --bg-dark: #121212;
+  --cyan: #00ffff;
+  --white: #ffffff;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+}
+
+.skills-section {
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+  /* Thoda padding diya taaki top/bottom se na chipke */
+}
+
+.section-title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  color: var(--cyan);
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+}
+
+/* Toggle button ka saara CSS hata diya - ab jarurat nahi */
+
+/* Skills Grid - Ab directly visible + smooth entry animation */
+.skills-grid {
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeInUp 1.2s ease forwards;
+  /* Page load pe smooth dikhega */
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+.skill-card:hover {
+  transform: translateY(-20px);
+  border-color: var(--cyan);
+  box-shadow: 0 25px 50px rgba(0, 255, 255, 0.25);
+  background: rgba(0, 255, 255, 0.08);
+}
+
+.skill-card img {
+  width: 120px;
+  height: 120px;
+  filter: brightness(0) invert(1);
+  /* Icons white */
+  margin-bottom: 25px;
+  transition: all 0.3s;
+}
+
+.skill-card:hover img {
+  transform: scale(1.15);
+}
+
+.skill-card h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .section-title {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  .skill-card img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .skill-card {
+    padding: 30px 15px;
+  }
+}

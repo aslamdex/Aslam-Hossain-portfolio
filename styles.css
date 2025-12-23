@@ -1,0 +1,407 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: #121212;
+}
+
+
+/* ========================================
+   40+ CYBER DOTS + DYNAMIC LINES (Ultra Optimized)
+   ======================================== */
+
+.cyber-dots {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #00ffff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00ffff, 0 0 25px #00ffff;
+  animation: pulseGlow 5s infinite ease-in-out;
+  will-change: transform;
+}
+
+/* Pulsing Glow */
+@keyframes pulseGlow {
+  0%, 100% { 
+    box-shadow: 0 0 12px #00ffff, 0 0 25 p x #00ffff;
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+    transform: scale(1.6);
+  }
+}
+
+
+/* ------------Navbar----------- */
+
+.navbar {
+  background-color: rgba(18, 18, 18, 0.95) !important;
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding: 0.5rem 0;
+  background-color: rgba(18, 18, 18, 0.98) !important;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: #00ffff !important;
+}
+
+.nav-link {
+  color: #aaa !important;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #00ffff !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 50%;
+  background-color: #00ffff;
+  transition: all 0.3s;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 80%;
+}
+
+/* -------------Hero Section-------------- */
+.hero {
+  padding-top: 100px;
+  min-height: 100vh;
+}
+
+
+
+/*----------------------- Text Colors ------------------*/
+.text-cyan {
+  color: #00ffff !important;
+}
+
+.paragraph::first-letter {
+  color: #00ffff !important;   /* Cyan color */
+  font-size: 3.5rem;
+  
+}
+
+/* Social Icons */
+.social-icons a {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.social-icons a:hover {
+  transform: translateY(-5px) scale(1.1);
+  color: #00ffff !important;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.6));
+}
+
+.social-icons i {
+  font-size: 2.2rem;  
+}
+
+/* Download CV Button */
+.btn-cyan {
+  background: linear-gradient(45deg, #00ffff, #008b8b);
+  color: #121212;
+  font-weight: bold;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-cyan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.btn-cyan:hover::before {
+  left: 100%;
+}
+
+.btn-cyan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 255, 255, 0.4);
+}
+
+/*----------- Hexagon Image----------- */
+/* Hexagon Wrapper */
+/*----------- Enhanced Hexagon Image with Glowing Cyan Background ----------- */
+
+/* Hexagon Wrapper */
+.hexagon-wrapper {
+  position: relative;
+  width: 380px;
+  height: 430px;
+  margin: 0 auto;
+  overflow: visible;
+  animation: floatIn 1.8s ease-out forwards;
+}
+
+/* Glowing Cyan Background Layer (Behind Image) */
+.hexagon-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96%;
+  height: 96%;
+  background: #00ffff;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  transform: translate(-50%, -50%) scale(1.05);
+  filter: blur(20px);
+  opacity: 0.6;
+  z-index: 1;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Image Styling */
+.hexagon-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 8px solid #00ffff;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.8), 
+    0 0 60px rgba(0, 255, 255, 0.5),
+    inset 0 0 20px rgba(0, 255, 255, 0.2);
+  transition: all 0.5s ease;
+  animation: bounceInDown 1.3s ease-out forwards, float 3s ease-in-out infinite 2s;
+  /* Remove background-color from image so glow shows through */
+  background: transparent !important;
+}
+
+/* Hover Effect */
+.hexagon-img:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 
+    0 0 60px rgba(0, 255, 255, 1), 
+    0 0 120px rgba(0, 255, 255, 0.7);
+  border-color: #00ffff;
+  z-index: 10;
+}
+
+.hexagon-img:hover ~ .hexagon-wrapper::before {
+  opacity: 0.9;
+  filter: blur(25px);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Pulsing Glow Animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* Hover Effect with Bounce */
+.hexagon-img:hover {
+  animation: bounceHover 0.8s ease-in-out;
+  transform: translateY(0);
+  box-shadow: 
+    0 0 50px rgba(0, 255, 255, 0.9), 
+    0 0 100px rgba(0, 255, 255, 0.6);
+  border-color: #00ffff;
+  z-index: 10;
+}
+
+/* ========================================
+   KEYFRAMES
+   ======================================== */
+
+/* Load Animation: Top se Bounce karke aaye */
+@keyframes bounceInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-150px) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(30px) scale(1.05);
+  }
+  70% {
+    transform: translateY(-15px) scale(0.98);
+  }
+  85% {
+    transform: translateY(8px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover Bounce (jab cursor laaye) */
+@keyframes bounceHover {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-25px) scale(1.06);
+  }
+  70% {
+    transform: translateY(5px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1.05);
+  }
+}
+
+/* Optional: Continuous floating after load */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Apply floating after bounce */
+.hexagon-img {
+  animation: bounceInDown 1.3s ease-out forwards, float 3s ease-in-out infinite 2s;
+}
+
+/* ========================================
+   STAGGERED ANIMATIONS (Left Content)
+   ======================================== */
+.animate-item {
+  opacity: 0;
+  transform: translateX(-80px);
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+/* Auto delay using nth-child */
+.animate-item:nth-child(1) { animation-delay: 0.3s; }
+.animate-item:nth-child(2) { animation-delay: 0.5s; }
+.animate-item:nth-child(3) { animation-delay: 0.7s; }
+.animate-item:nth-child(4) { animation-delay: 0.9s; }
+.animate-item:nth-child(5) { animation-delay: 1.1s; }
+.animate-item:nth-child(6) { animation-delay: 1.3s; }
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Image Animation */
+.animate-image {
+  opacity: 0;
+  transform: translateY(-50px) scale(0.9);
+  animation: bounceInDown 1.4s ease-out forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes bounceInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px) scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(20px) scale(1.02);
+  }
+  80% {
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 992px) {
+  .hero {
+    text-align: center;
+    padding-top: 120px;
+  }
+  .hexagon-wrapper {
+    width: 300px;
+    height: 340px;
+    margin: 40px auto;
+  }
+  .display-4 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-nav {
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .social-icons {
+    justify-content: center;
+  }
+  .btn-cyan {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+    display: block;
+  }
+  .hexagon-wrapper {
+    width: 240px;
+    height: 270px;
+  }
+  .display-4 {
+    font-size: 2.3rem;
+  }
+
+  .paragraph::first-letter {
+    font-size: 2.5rem;
+
+}
+}
